@@ -1,0 +1,151 @@
+---
+
+import { ENTITIES } from './registry';
+
+interface Props {
+  courseTitle: string;
+  standardPrice: number;
+  standardCheckoutUrl: string;
+  solidarityApplyUrl: string;
+  priceNote?: string;
+  solidarityCriteria?: string;
+  solidarityDetails?: string;
+}
+
+const {
+  courseTitle,
+  standardPrice,
+  standardCheckoutUrl,
+  solidarityApplyUrl,
+  priceNote = "TTC — Facturation entreprise, OPCO ou autofinancement",
+  solidarityCriteria = "Ouvert aux personnes en difficulté financière, demandeurs d'emploi, bénéficiaires de minima sociaux ou bénévoles engagés dans un parcours citoyen.",
+  solidarityDetails = "Accompagnement pédagogique complet et accès intégral aux ressources sans reste à charge."
+} = Astro.props;
+
+const formattedPrice = new Intl.NumberFormat('fr-FR', {
+  style: 'currency',
+  currency: 'EUR',
+  maximumFractionDigits: standardPrice % 1 === 0 ? 0 : 2
+}).format(standardPrice);
+---
+
+<section id="inscription-formation" class="mycelium-enrollment" aria-labelledby="enrollment-heading">
+  <header class="mycelium-enrollment__header">
+    <h2 id="enrollment-heading">Modalités d'accès à la formation</h2>
+    <p>
+      Dans le cadre de l'écosystème <strong>Le Grand Mycélium</strong>, chaque parcours est accessible selon deux voies solidaires et complémentaires.
+    </p>
+  </header>
+
+  <div class="mycelium-enrollment__grid">
+    <article id="acces-standard" class="enrollment-card enrollment-card--standard">
+      <div class="enrollment-card__badge">Financement classique & B2B</div>
+      <h3 class="enrollment-card__title">Accès Standard</h3>
+
+      <div class="enrollment-card__price">
+        <span class="price-amount">{formattedPrice}</span>
+        <span class="price-note">{priceNote}</span>
+      </div>
+
+      <ul class="enrollment-card__features">
+        <li>Accès immédiat à l'intégralité du parcours « {courseTitle} »</li>
+        <li>Facture et convention de formation établies par <strong>{ENTITIES.troudever.name}</strong> (SASU à mission)</li>
+        <li>Votre inscription contribue directement au financement des Communs du Mycélium</li>
+      </ul>
+
+      <div class="enrollment-card__action">
+        <a href={standardCheckoutUrl} class="btn btn--standard">S'inscrire au tarif standard</a>
+        <p class="legal-mention">
+          Prestataire facturier : <a href={ENTITIES.troudever.url} target="_blank" rel="noopener">{ENTITIES.troudever.name}</a>
+        </p>
+      </div>
+    </article>
+
+    <article id="acces-solidaire" class="enrollment-card enrollment-card--solidarity" tabindex="-1">
+      <div class="enrollment-card__badge enrollment-card__badge--solidarity">Prise en charge associative</div>
+      <h3 class="enrollment-card__title">Accès Solidaire</h3>
+
+      <div class="enrollment-card__price">
+        <span class="price-amount">Gratuit</span>
+        <span class="price-note">0 € — Financé par les Communs de l'écosystème</span>
+      </div>
+
+      <p class="enrollment-card__criteria">{solidarityCriteria}</p>
+
+      <ul class="enrollment-card__features">
+        <li>{solidarityDetails}</li>
+        <li>Suivi et orientation assurés par l'association loi 1901 <strong>{ENTITIES.agropunk.name}</strong></li>
+        <li>Possibilité de coupler avec l'accompagnement citoyen <em>GPECpunk</em></li>
+      </ul>
+
+      <div class="enrollment-card__action">
+        <a href={solidarityApplyUrl} class="btn btn--solidarity">Demander l'accès solidaire</a>
+        <p class="legal-mention">
+          Gestion associative : <a href={ENTITIES.agropunk.url} target="_blank" rel="noopener">{ENTITIES.agropunk.name}</a>
+        </p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<script>
+  function highlightSolidarityTarget() {
+    if (window.location.hash === '#acces-solidaire') {
+      const target = document.getElementById('acces-solidaire');
+      if (target) {
+        target.classList.add('is-targeted');
+        target.focus({ preventScroll: true });
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+  }
+  highlightSolidarityTarget();
+  document.addEventListener('astro:page-load', highlightSolidarityTarget);
+  window.addEventListener('hashchange', highlightSolidarityTarget);
+</script>
+
+<style>
+  .mycelium-enrollment {
+    --mc-font-family: inherit;
+    --mc-radius: 12px;
+    --mc-border: #d1d5db;
+    --mc-bg-standard: #ffffff;
+    --mc-bg-solidarity: #f2f8f4;
+    --mc-accent-standard: #1f2937;
+    --mc-accent-solidarity: #1b6b3a;
+    --mc-text: #111827;
+    --mc-text-muted: #4b5563;
+
+    font-family: var(--mc-font-family);
+    color: var(--mc-text);
+    margin: 3rem auto;
+    max-width: 1024px;
+    padding: 0 1rem;
+  }
+  .mycelium-enrollment__header { text-align: center; max-width: 680px; margin: 0 auto 2rem; }
+  .mycelium-enrollment__header h2 { margin: 0 0 0.5rem; font-size: 1.75rem; }
+  .mycelium-enrollment__header p { margin: 0; color: var(--mc-text-muted); line-height: 1.5; }
+  .mycelium-enrollment__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; align-items: stretch; }
+  .enrollment-card { display: flex; flex-direction: column; border: 1px solid var(--mc-border); border-radius: var(--mc-radius); padding: 1.75rem; transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease; }
+  .enrollment-card--standard { background-color: var(--mc-bg-standard); }
+  .enrollment-card--solidarity { background-color: var(--mc-bg-solidarity); border-color: #a7d7b8; scroll-margin-top: 2rem; }
+  .enrollment-card--solidarity:target,
+  .enrollment-card--solidarity.is-targeted { border: 2px solid var(--mc-accent-solidarity); box-shadow: 0 0 0 4px rgba(27, 107, 58, 0.18); transform: translateY(-2px); outline: none; }
+  .enrollment-card__badge { align-self: flex-start; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; padding: 0.25rem 0.65rem; border-radius: 999px; background-color: #e5e7eb; color: var(--mc-accent-standard); margin-bottom: 0.75rem; }
+  .enrollment-card__badge--solidarity { background-color: #d1fae5; color: var(--mc-accent-solidarity); }
+  .enrollment-card__title { margin: 0 0 1rem; font-size: 1.35rem; }
+  .enrollment-card__price { margin-bottom: 1.25rem; padding-bottom: 1.25rem; border-bottom: 1px solid rgba(0, 0, 0, 0.08); }
+  .price-amount { display: block; font-size: 2rem; font-weight: 700; line-height: 1.1; }
+  .price-note { display: block; font-size: 0.85rem; color: var(--mc-text-muted); margin-top: 0.35rem; }
+  .enrollment-card__criteria { font-size: 0.92rem; line-height: 1.5; background: rgba(255, 255, 255, 0.7); padding: 0.75rem; border-radius: 8px; margin: 0 0 1rem; }
+  .enrollment-card__features { list-style: none; padding: 0; margin: 0 0 1.75rem; flex-grow: 1; }
+  .enrollment-card__features li { position: relative; padding-left: 1.4rem; margin-bottom: 0.65rem; font-size: 0.95rem; line-height: 1.45; }
+  .enrollment-card__features li::before { content: "✓"; position: absolute; left: 0; font-weight: 700; color: var(--mc-accent-solidarity); }
+  .enrollment-card__action { margin-top: auto; }
+  .btn { display: block; width: 100%; text-align: center; text-decoration: none; font-weight: 600; padding: 0.85rem 1.25rem; border-radius: 8px; box-sizing: border-box; transition: opacity 0.2s ease; }
+  .btn:hover { opacity: 0.9; }
+  .btn--standard { background-color: var(--mc-accent-standard); color: #ffffff; }
+  .btn--solidarity { background-color: var(--mc-accent-solidarity); color: #ffffff; }
+  .legal-mention { margin: 0.6rem 0 0; font-size: 0.78rem; text-align: center; color: var(--mc-text-muted); }
+  .legal-mention a { color: inherit; text-decoration: underline; }
+</style>

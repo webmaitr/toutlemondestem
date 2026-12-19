@@ -1,12 +1,168 @@
 ---
 
 import BaseLayout from '../layouts/BaseLayout.astro';
-
+import LearningByDoing from '../components/LearningByDoing.astro';
 
 ---
 
-<BaseLayout title="Accueil">
-	<h1>Mon grand titre test</h1>
-	<h2>Titre secondaire test</h2>
-	<p>paragraphe test</p>
+<BaseLayout title="Accueil" description="Page d'accueil du site du dispositif d'accompagnement pédagogique appelé Tout le monde STEM">
+	<LearningByDoing />
+	<p class="accroche">Beaucoup mieux que de simples cours de maths et de sciences : </p>
+	<section class="introduction">
+		<hgroup>
+			<h1>Savoir parler aux arbres et réparer son robot</h1>
+			<p>aka. les compétences du futur qu'on croyait lointain</p>
+		</hgroup>
+		<p>Nos accompagnements pédagogiques et nos aides à l'apprentissage ont une <strong>double singularité</strong> : </p>
+		<ol>
+			<li>
+				ils sont à la fois attachés à vos besoins immédiats (résultats scolaires, examens, certificats) et intégrés à une <strong>vision futuriste</strong> qui imagine un monde où tout citoyen et toute citoyenne a un haut niveau de maîtrise en technologie, en écologie et en relations sociales ;
+			</li>
+			<li>
+				ils sont conçus et animés par un <strong>ingénieur en agronomie diplômé de l'Université Libre de Bruxelles, ancien responsable de missions de solidarité internationale</strong>, dans le cadre d'un nouveau projet d'entraide et d'innovation sociale, qui refuse notamment les inégalités d'accès à l'apprentissage, autant dans les écoles que dans les centres de formation.
+			</li>
+		</ol>
+		<p class="accroche-list">En intégrant notre dispositif : </p>
+		<ul class="accroche-list">
+			<li>
+				vous vous donnez toutes les chances d'acquérir les connaissances que vous souhaitez,
+			</li>
+			<li>
+				vous contribuez à une initiative populaire qui veut vraiment faire bouger les choses,
+			</li>
+			<li>
+				vous permettez à un&middot;e apprenant&middot;e en difficulté d'avoir aussi cette opportunité.
+			</li>
+		</ul>
+	</section>
+	
+	<section class="bandeau-hero">
+		<h2>Un programme finalement très réaliste, et super-accessible</h2>
+		<p>De <strong>"nul&middot;le en maths"</strong> (que vous soyez fâché&middot;e avec l'école, ou juste grand&middot;e débutant&middot;e) à <strong>ingénieur&middot;e pluridisciplinaire</strong>...</p> <p>De <strong>sciences et expectative niveau 0</strong> ou presque, à <strong>expert&middot;e en invention et animation de systèmes fonctionnels alliant technologie, écologie et humain</strong>...</p>
+		<p>l'équipe de <em>Tout le monde STEM</em> vous accompagne dans votre parcours avec une <strong>patience</strong>, une <strong>flexibilité</strong> et une <strong>bienveillance</strong> qui n'entrent pas dans les priorités de Qualiopi et de l'enseignement traditionnel.</p>
+		<p>Ce qui importe pour nous, ce n'est pas d'atteindre nos objectifs, mais que vous atteignez les vôtres.</p>
+	</section>
+	<section>
+		<h2>La vision solarpunk/hopepunk</h2>
+		<p>(En cours d'édition)</p>
+		<p>L'espèce humaine est complexe. Il y a son organisation sociale : tous ces liens différents qu'elle crée et entretien (ou pas) avec d'autres personnes et qui font des contrats, des institutions, des entreprises, des normes... Et il y a aussi ses capacités cognitives : des milliers de neurones, chacun connecté à plusieurs milliers d'autres, formant un réseau d'une complexité inimagineable, et qui se remodèle en permanence, nous permettant d'apprendre et de nous adapter à une vitesse sans équivalent.</p>
+		<p>Chaque individu est donc un réseau de réseaux, qui vit en réseaux.</p>
+		<p>Ce méga-réseau humain (le web social) vit au sein de deux autres méga-réseaux : le web de la nature et le web informatique.</p>
+		<p>L'ingénierie solarpunk applique les principes du mouvement solarpunk — allier écologie, optimisme, décentralisation et technologies durables — à la conception de systèmes techniques et d'infrastructures.</p>
+		<p>les STEM (Sciences, Technologie, Ingénierie et Mathématiques) forment le socle technique indispensable pour passer de l'esthétique solarpunk à des systèmes fonctionnels, sûrs et durables.</p>
+	</section>
+
+	<h2>Les compétences STEM clés à développer</h2>
+	<ul>
+		<li>
+			<h3>
+				Physique et thermodynamique
+			</h3>
+			<p>
+				Comprendre les transferts de chaleur (isolation, chauffage solaire passif, stockage thermique), la mécanique des fluides (récupération d'eau, pompage, ventilation naturelle) et l'électricité (dimensionnement solaire/éolien, rendement des batteries).
+			</p>
+		</li>
+		<li>
+			<h3>
+				Sciences du vivant et chimie
+			</h3>
+			<p>
+				Maîtriser l'agronomie, la microbiologie des sols, la phytoépuration (filtrage de l'eau par les plantes), le compostage ou la chimie verte (matériaux biosourcés, batteries alternatives).
+			</p>
+		</li>
+		<li>
+			<h3>
+				Ingénierie mécanique et matériaux
+			</h3>
+			<p>
+				Concevoir des pièces réparables, utiliser des matériaux locaux, recyclables ou à faible empreinte carbone (bois, terre crue, métaux faciles à réutiliser), et maîtriser la fabrication numérique sobre (impression 3D, découpe, soudure).
+			</p>
+		</li>
+		<li>
+			<h3>
+				Électronique et informatique sobre
+			</h3>
+			<p>
+				Programmer des microcontrôleurs basse consommation (capteurs pour l'irrigation ou la serre), réparer des cartes électroniques et privilégier les logiciels et matériels open source.
+			</p>
+		</li>
+		<li>
+			<h3>
+				Mathématiques et analyse de cycle de vie (ACV)
+			</h3>
+			<p>
+				Modéliser les besoins énergétiques, dimensionner les installations au plus juste et évaluer l'impact environnemental réel d'un objet de sa fabrication à sa fin de vie.
+			</p>
+		</li>
+	</ul>
+
+	<h2>L'art de concevoir et d'habiter le monde</h2>
+	<p>Ce programme STEM est un des appendices d'un ambitieux programme d'innovation sociale citoyenne, orchestré par <a href="https://agropunk.org" target="_blank">l'association Agropunk</a>.</p>
+	<p>Ce programme - appelé <em>Grand Mycélium</em> - invite les apprenant&middot;e&middot;s à ajouter aux STEM : </p>
+	<ul>
+		<li>
+			<h3>
+				La permaculture
+			</h3>
+			<p>
+				Pour ancrer le système dans les cycles du vivant et la sobriété.
+			</p>
+		</li>
+		<li>
+			<h3>
+				L'expression artistique
+			</h3>
+			<p>
+				Pour rendre la technique désirable, lisible et intégrée au paysage.
+			</p>
+		</li>
+		<li>
+			<h3>
+				La philosophie orientale
+			</h3>
+			<p>
+				Pour guider l'intention, le rapport au temps et à la nature.
+			</p>
+		</li>
+	</ul>
+	<p>Le hub pédagogique, c'est une université nomade  : <a href="https://ureic.fr" target="_blank">l'UR&Eacute;IC</a> : Université Rocambolesque d'&Eacute;ducation à l'Intelligence Collective.</p>
+	<p>Et si vous pensez être incapable d'apprendre tout ça, la SASU <a href="https://thetroudever.com" target="_blank">The trou de ver</a> développe une ingénierie pédagogique qui va vous faciliter l'apprentissage.</p>
+	<p>Plus d'infos sur le site dédié : <a href="https://llovr.fr" target="_blank">llovr.fr</a>.</p>
+
+	<h2>Financement participatif</h2>
+	<p>Notre stratégie d'innovation sociale participative qui part d'une classe populaire a très peu de chance d'être subventionnée.</p>
+	<p>C'est avec la SASU, qui est une société à mission, que nous comptons financer notre aide à celles et ceux qui aimeraient bien améliorer la vie de tout le monde mais qui n'en ont pas les moyens financiers.</p>
+	<p>Nous sommes pauvres, mais nous avons aussi des idées...</p>
+	<p><strong>Participez au projet - Aidez-nous à démarrer :</strong></p>
+	<iframe height="300px" src="https://fr.ulule.com/ureic/widget.html"></iframe>
+	
 </BaseLayout>
+
+<style>
+	@layer page {
+		.accroche {
+			margin: var(--space-lg);
+			font-size: 1.2rem;
+		}
+		.introduction {
+			p {
+				margin: var(--space-md) 0 var(--space-2xs);
+			}
+			hgroup {
+				h1 {
+					margin: 0;
+				}
+				p {
+					font-size: 1.5rem;
+					margin: 0 var(--space-xs);
+				}
+			}
+			.accroche-list {
+				font-weight: 700;
+			}
+		}
+		.bandeau-hero {
+			margin-bottom : var(--space-sm);
+		}
+	}
+</style>

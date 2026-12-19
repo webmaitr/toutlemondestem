@@ -1,0 +1,123 @@
+---
+
+import { SITES_REGISTRY, ENTITIES } from './registry';
+
+interface Props {
+  siteKey: keyof typeof SITES_REGISTRY;
+  title: string;
+  description: string;
+  type?: 'WebPage' | 'Article';
+  publishedDate?: string;
+  author?: {
+    name: string;
+    slug: string;
+    linkedin?: string;
+  };
+  courseOffer?: {
+    standardPrice: number;
+    solidarityCondition?: string;
+  };
+}
+
+const {
+  siteKey,
+  title,
+  description,
+  type = 'WebPage',
+  publishedDate,
+  author,
+  courseOffer
+} = Astro.props;
+
+const currentSite = SITES_REGISTRY[siteKey];
+const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
+
+const graph: Record<string, any>[] = [
+  {
+    "@type": "NGO",
+    "@id": ENTITIES.agropunk.id,
+    "name": ENTITIES.agropunk.name,
+    "alternateName": ENTITIES.agropunk.alternateName,
+    "url": ENTITIES.agropunk.url,
+    "funder": { "@id": ENTITIES.troudever.id }
+  },
+  {
+    "@type": "Organization",
+    "@id": ENTITIES.troudever.id,
+    "name": ENTITIES.troudever.name,
+    "url": ENTITIES.troudever.url,
+    "sponsor": { "@id": ENTITIES.agropunk.id }
+  },
+  {
+    "@type": "WebSite",
+    "@id": `${currentSite.url}/#website`,
+    "url": currentSite.url,
+    "name": currentSite.name,
+    "description": currentSite.tagline,
+    "creator": {
+      "@id": currentSite.legalEntity === 'troudever'
+        ? ENTITIES.troudever.id
+        : ENTITIES.agropunk.id
+    },
+    "publisher": { "@id": ENTITIES.troudever.id },
+    "inLanguage": "fr-FR"
+  }
+];
+
+if (courseOffer) {
+  graph.push({
+    "@type": "Course",
+    "@id": `${canonicalURL}#course`,
+    "name": title,
+    "description": description,
+    "provider": { "@id": ENTITIES.agropunk.id },
+    "isPartOf": { "@id": `${currentSite.url}/#website` },
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Accès standard (facturé par The Trou de Ver)",
+        "price": courseOffer.standardPrice.toFixed(2),
+        "priceCurrency": "EUR",
+        "availability": "https://schema.org/InStock",
+        "seller": { "@id": ENTITIES.troudever.id }
+      },
+      {
+        "@type": "Offer",
+        "name": "Accès solidaire gratuit (pris en charge par l'association Agropunk)",
+        "price": "0",
+        "priceCurrency": "EUR",
+        "availability": "https://schema.org/InStock",
+        "eligibleCustomerType": courseOffer.solidarityCondition || "Personnes en difficulté économique ou sociale",
+        "seller": { "@id": ENTITIES.agropunk.id }
+      }
+    ]
+  });
+} else {
+  graph.push({
+    "@type": type,
+    "@id": `${canonicalURL}#webpage`,
+    "url": canonicalURL,
+    "name": title,
+    "description": description,
+    "isPartOf": { "@id": `${currentSite.url}/#website` },
+    ...(publishedDate && { "datePublished": publishedDate }),
+    ...(author && {
+      "author": {
+        "@type": "Person",
+        "@id": `https://agropunk.org/auteurs/${author.slug}/#person`,
+        "name": author.name,
+        "url": `https://agropunk.org/auteurs/${author.slug}`,
+        "worksFor": { "@id": ENTITIES.agropunk.id },
+        ...(author.linkedin && { "sameAs": [author.linkedin] })
+      }
+    })
+  });
+}
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": graph
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

@@ -1,0 +1,28 @@
+---
+
+---
+<div class="learning-by-doing-stamp" title="lien externe vers le site d'ingénierie pédagogique llovr.fr">
+
+  <a  href="https://llovr.fr/learning-by-doing-punk-way" rel="noopener">
+    <img src="/learning-by-doing-punk.svg" alt="stamp learning by doing punk way">
+  </a>
+</div>
+
+<style>
+  @layer component {
+    .learning-by-doing-stamp {
+      position: relative;
+      a {
+        display: block;
+        width: 200px;
+        position: absolute;
+        right: 0px;
+        top:-60px;
+        @media screen and (min-width:940px) {
+          right: 20px;
+          top:0;
+        }
+      }
+    }
+  }
+</style>

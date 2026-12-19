@@ -3,15 +3,35 @@ import CookieConsent from '../components/CookieConsent.astro';
 import { Font } from 'astro:assets';
 import '../styles/global.css'
 import Header from '../components/Header.astro'
-import Footer from '../components/Footer.astro'
+import Footer from '../mycelium/Footer.astro'
+import SchemaOrg from '../mycelium/SchemaOrg.astro';
+import type { SITES_REGISTRY } from '../mycelium/registry';
 
 interface Props {
 	title: string;
-	description?: string;
+	description: string;
+	canonical?: string;
+  schemaType?: 'WebPage' | 'Article';
+  publishedDate?: string;
+  author?: { name: string; slug: string; linkedin?: string };
+  courseOffer?: { standardPrice: number; solidarityCondition?: string };
 }
 
-const {title, description} = Astro.props
-const GA_MEASUREMENT_ID = ''
+
+const GA_MEASUREMENT_ID = 'GTM-WPLJZG95'
+const SITE_KEY: keyof typeof SITES_REGISTRY = 'toutlemondestem';
+
+const {
+  title,
+  description,
+  canonical,
+  schemaType,
+  publishedDate,
+  author,
+  courseOffer
+} = Astro.props;
+
+const canonicalURL = canonical || new URL(Astro.url.pathname, Astro.site).toString();
 ---
 
 <!doctype html>
@@ -52,13 +72,25 @@ const GA_MEASUREMENT_ID = ''
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
 		<Font cssVariable='--font-atk-hyper' preload />
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonicalURL} />
+
+		<SchemaOrg
+			siteKey={SITE_KEY}
+			title={title}
+			description={description}
+      type={schemaType}
+      publishedDate={publishedDate}
+      author={author}
+      courseOffer={courseOffer}
+    />
 	</head>
 	<body>
 		<Header />
 		<main>
 		<slot />
 	</main>
-		<Footer />
+		<Footer siteKey={SITE_KEY}/>
 		<CookieConsent />
 	</body>
 </html>

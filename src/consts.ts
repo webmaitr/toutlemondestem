@@ -2,9 +2,9 @@
 // export const site_slogan = 'Le slogan du site';
 
 export const site = 
-  {title: 'NomDuSite',
-    url: 'https://NomDuSite',
-    slogan: 'Le slogan du site',
+  {title: 'Tout le monde STEM',
+    url: 'https://toutlemondestem.fr',
+    slogan: 'Ingénierie solarpunk',
     editeur: 'The trou de ver',
     formeJuridique: 'Société par actions simplifiée unipersonnelle',
     juridic : 'SASU',

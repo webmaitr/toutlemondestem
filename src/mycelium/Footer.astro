@@ -1,0 +1,77 @@
+---
+import { SITES_REGISTRY, ENTITIES } from './registry';
+
+interface Props {
+  siteKey: keyof typeof SITES_REGISTRY;
+}
+
+const { siteKey } = Astro.props;
+const currentSite = SITES_REGISTRY[siteKey];
+---
+<footer class="mycelium-footer">
+  <div class="mycelium-footer-text">
+    <p>
+      <strong>{currentSite.name}</strong> est une initiative de l'écosystème <a href="https://agropunk.org/la-synthese-mycelienne">Le Grand Mycélium</a>.
+    </p>
+
+    {currentSite.legalEntity === 'hybrid' && (
+      <p>
+        Les activités commerciales (accompagnements pédagogiques et services) sont facturées et délivrées par <a href={ENTITIES.troudever.url}>{ENTITIES.troudever.name}</a> (SASU à mission). {ENTITIES.troudever.name} édite et héberge l'ensemble des sites de l'écosystème.
+        Les Communs, les accès gratuits et les accompagnements solidaires sont gérés par l'association <a href={ENTITIES.agropunk.url}>{ENTITIES.agropunk.name}</a>.
+      </p>
+    )}
+
+    {currentSite.legalEntity === 'agropunk' && (
+      <p>
+        {currentSite.name} est un projet d'intérêt général porté par l'association loi 1901 <a href={ENTITIES.agropunk.url}>{ENTITIES.agropunk.name}</a> — 
+        Son site est édité et hébergé par <a href={ENTITIES.troudever.url}>{ENTITIES.troudever.name}</a>.
+      </p>
+    )}
+
+    {currentSite.legalEntity === 'troudever' && (
+      <p>
+        Le site est édité par <a href={ENTITIES.troudever.url}>{ENTITIES.troudever.name}</a> (SASU à mission), partenaire de l'association loi 1901 <a href={ENTITIES.agropunk.url}>{ENTITIES.agropunk.name}</a>. 
+        Les accompagnements pédagogiques et autres services payants sont facturées et délivrées par la SASU {ENTITIES.troudever.name}.
+      </p>
+    )}
+    <a href="https://agropunk.org/la-synthese-mycelienne">Tous les projets du Grand Mycélium</a>
+  </div>
+  
+<div class="mentions-legales">
+<a href="../mentions_legales">Mentions Légales</a>
+<a href="../cgu">Conditions Générales d'Utilisation</a>
+<a href="../cgv">Conditions Générales de Vente</a>
+<a href="../rgpd">Politique de Confidentialité</a>
+</div>
+<div>
+  <a class="button-primary" data-cc="show-preferencesModal">Gestions des cookies</a>
+</div>
+</footer>
+
+<style>
+  @layer components {
+    .mycelium-footer {
+      border-top: 1px solid var(--color-border);
+      padding: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+
+      gap: var(--space-md);
+      & > div {
+        min-width: 300px;
+      }
+      .mycelium-footer-text {
+        padding: var(--space-sm);
+        & > a {
+                display: inline-block;
+                margin-top: var(--space-lg);
+              }
+      }
+      
+    .mentions-legales {
+      display: flex;
+      flex-direction: column;
+    }
+  }
+</style>
